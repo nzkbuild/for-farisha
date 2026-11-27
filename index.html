@@ -1,0 +1,886 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#FFFBF4" />
+<title>For Nur Farisha Idayu</title>
+<meta name="description" content="A little corner of the internet made for Nur Farisha Idayu." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<noscript><style>.reveal{visibility:visible !important}#loader{display:none}</style></noscript>
+<style>
+:root{
+  --cream:#FFFBF4;
+  --cream-2:#FFF4E8;
+  --ink:#3A2E39;
+  --muted:#564758;
+  --pink:#FF8FAB;
+  --pink-deep:#F25C84;
+  --lav:#B8A9FF;
+  --lav-soft:#E9E3FF;
+  --mint:#BFEAD5;
+  --peach:#FFD6A5;
+  --card:#ffffff;
+  --radius:24px;
+  --pink-ink:#B8335F;
+  --shadow:0 20px 60px rgba(242,92,132,.14), 0 8px 24px rgba(58,46,57,.08);
+  --motion-fast:.12s; --motion-base:.25s; --motion-slow:.5s; --motion-hero:.9s;
+  --ease-enter:cubic-bezier(.16,1,.3,1); --ease-exit:cubic-bezier(.5,0,.75,0);
+}
+*{box-sizing:border-box}
+html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
+html{scroll-behavior:auto}
+@media (prefers-reduced-motion: no-preference){
+  html{scroll-snap-type:y proximity}
+  section{scroll-snap-align:start}
+}
+body{
+  margin:0; background:var(--cream); color:var(--ink);
+  font-family:Poppins,system-ui,-apple-system,sans-serif;
+  overflow-x:hidden; line-height:1.6;
+  padding-left:env(safe-area-inset-left); padding-right:env(safe-area-inset-right);
+  -webkit-tap-highlight-color:transparent;
+}
+section{scroll-margin-top:92px}
+a:focus-visible,button:focus-visible,[role="button"]:focus-visible{outline:3px solid var(--lav);outline-offset:3px;border-radius:12px}
+.btn{min-height:48px}
+@media(pointer:coarse){.btn{min-height:52px;padding:14px 24px}}
+::selection{background:var(--pink); color:white}
+::-webkit-scrollbar{width:12px}
+::-webkit-scrollbar-track{background:var(--cream-2)}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--pink),var(--lav));border-radius:99px;border:3px solid var(--cream-2)}
+/* progress */
+#progress{position:fixed;top:0;left:0;height:4px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--pink),var(--lav),var(--peach));z-index:80}
+/* header */
+header{
+  position:fixed;top:12px;left:50%;transform:translateX(-50%);
+  width:min(1120px,calc(100% - 32px)); z-index:70;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(255,255,255,.78);backdrop-filter:blur(14px);
+  border:1px solid rgba(58,46,57,.08); border-radius:999px; padding:8px 8px 8px 20px;
+}
+.brand{display:flex;gap:10px;align-items:center;font-weight:700;letter-spacing:.2px}
+.heart-badge{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--pink),var(--lav));color:white}
+nav{display:flex;gap:4px;align-items:center}
+nav a{text-decoration:none;color:var(--ink);font-size:14px;font-weight:500;padding:8px 14px;border-radius:999px}
+nav a:hover{background:var(--lav-soft)}
+.btn{
+  appearance:none;border:0;cursor:pointer;font-family:inherit;font-weight:600;
+  background:var(--ink);color:white;border-radius:999px;padding:12px 22px;font-size:15px;
+  display:inline-flex;align-items:center;gap:8px;transition:transform var(--motion-fast) ease, box-shadow var(--motion-base) ease;
+  text-decoration:none;
+}
+.btn-primary{background:linear-gradient(135deg,var(--pink-deep),#FF9E7D);box-shadow:0 10px 24px rgba(242,92,132,.35)}
+.btn-primary:hover{transform:translateY(-2px)}
+.btn:active{transform:scale(.97)}
+#dots{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:60;display:flex;flex-direction:column;gap:10px}
+#dots button{width:12px;height:12px;border-radius:50%;border:2px solid var(--pink-deep);background:transparent;cursor:pointer;padding:0;opacity:.55;transition:transform var(--motion-fast) ease,background var(--motion-base) ease,opacity var(--motion-base) ease}
+#dots button.on{background:var(--pink-deep);opacity:1;transform:scale(1.35)}
+@media(max-width:700px){#dots{right:8px}#dots button{width:10px;height:10px}}
+button,a,.reason,.seal,#envelope,.coupon{touch-action:manipulation}
+#toTop{position:fixed;right:14px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:60;width:48px;height:48px;border-radius:50%;border:2px solid var(--pink-deep);background:rgba(255,255,255,.94);color:var(--pink-ink);font-size:20px;font-weight:700;cursor:pointer;box-shadow:0 10px 24px rgba(242,92,132,.25);opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity var(--motion-base) ease,transform var(--motion-base) ease,visibility var(--motion-base)}
+#toTop.show{opacity:1;visibility:visible;transform:none}
+.brand .bname{font-weight:700}
+@media(max-width:700px){#toTop{right:8px}}
+/* layout */
+.wrap{width:min(1120px,calc(100% - 32px));margin:0 auto}
+section{padding:96px 0 32px}
+@media(max-width:700px){section{padding:64px 0 24px}}
+.eyebrow{
+  display:inline-block;transform:rotate(-1.2deg);
+  font-family:Caveat,cursive;font-size:22px;font-weight:700;letter-spacing:.2px;color:var(--pink-ink);
+  background:white;border:1px solid rgba(242,92,132,.25);padding:4px 16px;border-radius:999px;
+}
+h1,h2{line-height:1.05;letter-spacing:-.02em;margin:16px 0 12px;text-wrap:balance}
+h1{font-size:clamp(38px,7vw,88px)}
+h2{font-size:clamp(30px,4.5vw,56px)}
+.hand{font-family:Caveat,cursive;font-weight:700;color:var(--pink-ink);letter-spacing:0}
+.lead{font-size:clamp(16px,2vw,19px);color:#5C4F5B;max-width:60ch}
+.hero{
+  padding-top:150px;position:relative;min-height:92vh;display:flex;align-items:center;
+  overflow-x:hidden;overflow-x:clip;
+}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;width:100%;max-width:100%}
+.hero-grid>*{min-width:0;max-width:100%}
+h1{overflow-wrap:break-word}
+.mask{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.mask-in{display:block;will-change:transform}
+.marquee:hover .marquee-track{animation-play-state:paused}
+@media(max-width:700px){.hero{padding-top:118px;min-height:auto}}
+@media(max-width:700px){
+  .hero-card{transform:none}
+  .marquee{transform:none}
+  #gap>div{transform:none !important}
+}
+img{max-width:100%}
+.marquee{max-width:100%}
+/* any-size friendly: tiny phones, tablets, wide desktop */
+@media(max-width:1100px){.grid-3{grid-template-columns:1fr 1fr}}
+@media(max-width:767px){.grid-3{grid-template-columns:1fr}}
+@media(max-width:380px){
+  header{padding:5px 5px 5px 12px}
+  .brand .bname{display:none}
+  header .btn-primary{padding:9px 13px !important;font-size:12px !important}
+  .hero-card{padding:12px}
+  .t-card{padding:16px 18px}
+  .quiz-card{padding:24px 20px}
+  .finale{padding:40px 18px}
+  #dots{right:6px}
+  .envelope{min-height:280px}
+}
+@media(min-width:701px) and (max-width:1020px){
+  .hero-grid{gap:28px}
+  .coupon{grid-template-columns:1fr 132px}
+}
+.blob{position:absolute;filter:blur(2px);z-index:-1;opacity:.9}
+.blob-1{width:520px;height:520px;right:-120px;top:-40px;background:radial-gradient(circle at 30% 30%,#FFD6E0,transparent 65%),radial-gradient(circle at 70% 70%,#E9E3FF,transparent 60%);border-radius:38% 62% 63% 37%/41% 44% 56% 59%;animation: morph 12s ease-in-out infinite}
+.blob-2{width:380px;height:380px;left:-120px;top:320px;background:radial-gradient(circle,#D8F3DC,transparent 65%);border-radius:60% 40% 30% 70%/60% 30% 70% 40%;animation:morph 14s ease-in-out infinite reverse}
+@keyframes morph{0%,100%{border-radius:38% 62% 63% 37%/41% 44% 56% 59%}50%{border-radius:62% 38% 37% 63%/59% 56% 44% 41%}}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;width:100%}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}}
+@media(max-width:560px){
+  header{padding:6px 6px 6px 14px}
+  .brand{font-size:14px}
+  header .btn-primary{padding:10px 14px !important;font-size:13px !important}
+}
+.hero-card{
+  background:var(--card);border-radius:24px;box-shadow:var(--shadow);padding:24px;
+  border:1px solid rgba(58,46,57,.06); transform:rotate(2deg);
+}
+@media(max-width:700px){.hero-card{padding:16px;border-radius:20px}}
+.hero-card .polaroid{box-shadow:none;border:0;padding:8px 8px 12px}
+.polaroid{background:white;padding:14px 14px 18px;border-radius:16px;box-shadow:var(--shadow);border:1px solid #f0e6e2}
+.polaroid .ph{aspect-ratio:4/4.6;border-radius:12px;display:grid;place-items:center;color:white;font-family:Caveat,cursive;font-size:40px;overflow:hidden;position:relative}
+.polaroid .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.polaroid figcaption{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-family:Caveat,cursive;font-size:22px}
+.sticker-row{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}
+.sticker{background:white;border:1px solid rgba(0,0,0,.06);box-shadow:0 6px 18px rgba(0,0,0,.06);border-radius:999px;padding:8px 14px;font-size:14px;font-weight:600}
+.sticker:nth-child(1){transform:rotate(-4deg)} .sticker:nth-child(2){transform:rotate(3deg)} .sticker:nth-child(3){transform:rotate(-2deg)}
+.hearts-float{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.hearts-float span{position:absolute;bottom:-40px;animation:floatUp linear infinite;opacity:0}
+@keyframes floatUp{0%{transform:translateY(0) scale(.8) rotate(0);opacity:0}10%{opacity:.9}100%{transform:translateY(-110vh) scale(1.2) rotate(24deg);opacity:0}}
+/* marquee */
+.marquee{background:var(--ink);color:#FFF6E9;border-radius:20px;padding:14px 0;overflow:hidden;transform:rotate(-1deg);margin:32px 0}
+.marquee-track{display:flex;gap:32px;width:max-content;white-space:nowrap;font-weight:600;letter-spacing:.4px;animation:scrollX 22s linear infinite;will-change:transform}
+@keyframes scrollX{to{transform:translateX(-50%)}}
+/* cards */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:32px}
+.reason{
+  background:white;border-radius:20px;padding:24px;border:1px solid rgba(0,0,0,.06);
+  min-height:220px;cursor:pointer;position:relative;perspective:800px;
+}
+@media(max-width:700px){.reason{min-height:auto;padding-bottom:44px}}
+.reason-inner{transition:transform .35s}
+@media(hover:hover){.reason:hover{transform:translateY(-4px);box-shadow:var(--shadow)}}
+.reason:active{transform:scale(.985)}
+.reason .num{font-size:13px;font-weight:700;letter-spacing:1px;color:var(--pink-ink)}
+.reason h3{margin:8px 0;font-size:20px}
+.reason p{color:#52464F;font-size:15px;margin:0}
+.reason .tap{position:absolute;right:18px;bottom:16px;font-size:12px;color:#6F6270}
+/* timeline */
+.timeline{position:relative;margin-top:40px;padding-left:8px}
+.t-line{position:absolute;left:21px;top:0;bottom:0;width:4px;background:#F3D9E1;border-radius:99px;overflow:hidden}
+.t-fill{position:absolute;top:0;left:0;width:100%;height:100%;background:linear-gradient(var(--pink-deep),var(--lav));transform-origin:0 0;transform:scaleY(0)}
+.t-item{display:grid;grid-template-columns:48px 1fr;gap:16px;margin:0 0 20px;position:relative}
+.dot{width:48px;height:48px;border-radius:50%;background:white;border:2px solid #FFD0DE;display:grid;place-items:center;font-size:20px;z-index:1}
+.dot b{font-family:Caveat,cursive;font-size:24px;color:var(--pink-ink)}
+.t-card{background:white;border-radius:16px;padding:20px 22px;border:1px solid rgba(0,0,0,.06);box-shadow:0 10px 30px rgba(0,0,0,.06)}
+.t-card small{font-weight:700;letter-spacing:1px;color:var(--pink-ink);text-transform:uppercase;font-size:12px}
+/* gallery */
+.h-scroll{display:flex;gap:18px;overflow-x:auto;padding:20px 4px 28px;scroll-snap-type:x mandatory;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch}
+.h-scroll .polaroid{min-width:min(260px,72vw);scroll-snap-align:center;transition:transform .25s}
+.h-scroll .polaroid:nth-child(odd){transform:rotate(-2deg)} .h-scroll .polaroid:nth-child(even){transform:rotate(2deg)}
+.h-scroll .polaroid:hover{transform:rotate(0) scale(1.03) !important}
+/* letter */
+.letter-wrap{display:grid;grid-template-columns:1fr;gap:28px;align-items:start;margin:32px auto 0;max-width:680px}
+.envelope{
+  background:linear-gradient(180deg,#FFB3C6,#FF8FAB);border-radius:24px;padding:28px;color:#5E1228;text-align:center;
+  box-shadow:var(--shadow);position:relative;overflow:hidden;cursor:pointer;min-height:320px;display:grid;place-items:center;
+}
+.envelope .flap{position:absolute;top:0;left:0;right:0;height:48%;background:linear-gradient(180deg,#FF7AA2,#F25C84);clip-path:polygon(0 0,100% 0,50% 100%);transition:transform .6s cubic-bezier(.2,.8,.2,1);transform-origin:top}
+.envelope.open .flap{transform:rotateX(180deg)}
+.paper{background:#FFFDF7;color:var(--ink);border-radius:18px;padding:28px;border:1px solid #F1D9C6;box-shadow:var(--shadow);font-size:16px}
+.paper .hand{font-size:32px}
+/* finale */
+.finale{background:linear-gradient(180deg,#2E2130,#3E2A3A);color:#FFF4E8;border-radius:24px;padding:64px 32px;text-align:center;margin:48px 0 24px;position:relative;overflow:hidden}
+@media(max-width:700px){.finale{padding:48px 20px;border-radius:20px}}
+.finale h2{color:white}
+#heartBtn{font-size:18px;padding:16px 30px}
+#heartCount{font-variant-numeric:tabular-nums;font-weight:800;font-size:56px;display:block;margin:12px 0}
+footer{padding:24px 0 max(48px,env(safe-area-inset-bottom));color:#6F6270;font-size:14px;text-align:center}
+/* gap vote stacks on small phones */
+@media(max-width:700px){#gap div[style*="grid-template-columns:1fr 1fr"]{grid-template-columns:1fr !important}}
+/* quiz — the one dark room in the house */
+.quiz-card{background:linear-gradient(160deg,#33262F,#502E42);color:#FFF4E8;border-radius:24px;padding:32px 28px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.quiz-top{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700;letter-spacing:1.5px;opacity:.75}
+.quiz-q{font-size:clamp(20px,2.6vw,26px);font-weight:700;margin:12px 0 20px;line-height:1.3}
+.quiz-answers{display:grid;gap:12px}
+.quiz-answers button{appearance:none;text-align:left;font-family:inherit;font-size:16px;font-weight:600;color:var(--ink);background:white;border:2px solid transparent;border-radius:16px;padding:16px 18px;cursor:pointer;transition:transform var(--motion-fast) ease,border-color var(--motion-base) ease,background var(--motion-base) ease,opacity var(--motion-base) ease;min-height:56px}
+@media(hover:hover){.quiz-answers button:not(:disabled):hover{transform:translateY(-2px)}}
+.quiz-answers button.correct{background:#DFF5E3;border-color:#3FA86B;color:#14401F}
+.quiz-answers button.wrong{background:#FFE3E8;border-color:#F25C84;color:#7A1230}
+.quiz-answers button:disabled{cursor:default}
+.quiz-answers button:disabled:not(.correct):not(.wrong){opacity:.55}
+.quiz-verdict-big{font-size:56px;font-weight:800;display:block;margin:8px 0}
+/* coupons — tickets, not cards */
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:32px}
+@media(max-width:700px){.grid-2{grid-template-columns:1fr}}
+.coupon{position:relative;background:white;border-radius:20px;box-shadow:var(--shadow);border:1px solid rgba(0,0,0,.06);display:grid;grid-template-columns:1fr 118px;overflow:hidden}
+.coupon-main{padding:22px}
+.coupon-main h3{margin:0 0 6px;font-size:19px}
+.coupon-main p{margin:0;color:#52464F;font-size:14px}
+.coupon-main .fine{margin-top:10px;font-size:12px;color:var(--muted)}
+.coupon-stub{display:grid;place-items:center;background:var(--cream-2);border-left:2px dashed #F0C9D4;padding:16px 10px;position:relative}
+.coupon-stub::before,.coupon-stub::after{content:"";position:absolute;left:-11px;width:20px;height:20px;border-radius:50%;background:var(--cream)}
+.coupon-stub::before{top:-11px}
+.coupon-stub::after{bottom:-11px}
+.claim-btn{font-size:13px !important;padding:12px 14px !important}
+.claim-btn:disabled{opacity:.6;cursor:default;transform:none !important}
+.stamp{position:absolute;top:12px;right:10px;font-family:Caveat,cursive;font-weight:700;font-size:22px;color:var(--pink-ink);border:3px solid var(--pink-ink);border-radius:10px;padding:0 12px;transform:rotate(10deg);background:rgba(255,255,255,.88);pointer-events:none}
+.seal-row{display:grid;gap:10px;margin:4px 0 8px}
+.seal{appearance:none;text-align:left;font-family:inherit;background:white;border:1px solid rgba(0,0,0,.08);border-radius:16px;padding:12px 16px;cursor:pointer;display:grid;gap:2px;box-shadow:0 6px 18px rgba(0,0,0,.05);min-height:56px}
+.seal span{font-size:12px;font-weight:700;letter-spacing:1.5px;color:var(--pink-ink)}
+.seal em{font-style:normal;font-weight:600;font-size:16px;filter:blur(7px);transition:filter .5s ease;user-select:none}
+.seal.open em{filter:blur(0)}
+.next-tease{font-size:24px;text-align:center;margin:30px 0 0;transform:rotate(-1deg)}
+/* loader */
+#loader{position:fixed;inset:0;background:var(--cream);z-index:100;display:grid;place-items:center;transition:opacity .5s, visibility .5s}
+#loader.hide{opacity:0;visibility:hidden}
+.loader-heart{font-size:56px;animation:beat 1s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}25%{transform:scale(1.2)}40%{transform:scale(1)}}
+.reveal{visibility:visible}
+html.js .reveal{visibility:hidden}
+html.js noscript .reveal{visibility:visible}
+/* cursor hearts */
+.cursor-heart{position:fixed;pointer-events:none;z-index:90;font-size:18px;animation:popFade .9s ease-out forwards}
+@keyframes popFade{0%{transform:scale(.6) translateY(0);opacity:1}100%{transform:scale(1.3) translateY(-48px);opacity:0}}
+.confetti{position:fixed;top:-12px;z-index:95;pointer-events:none;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media(max-width:700px){
+  .blob-1{width:320px;height:320px;right:-140px}
+  .blob-2{width:240px;height:240px;left:-120px;top:auto;bottom:-80px}
+  .hearts-float{display:none}
+}
+@media (prefers-reduced-motion: reduce){
+  .blob,.marquee-track,.hearts-float{display:none}
+  *,*::before,*::after{animation-duration:.01ms !important;transition-duration:.01ms !important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<div id="loader"><div style="text-align:center"><div class="loader-heart">💗</div><div class="hand" style="font-size:28px">from Bell, for Farisha…</div></div></div>
+
+<nav id="dots" aria-label="Jump to section">
+  <button data-target="top" aria-label="Top"></button>
+  <button data-target="reasons" aria-label="Reasons"></button>
+  <button data-target="gap" aria-label="25 versus 27"></button>
+  <button data-target="story" aria-label="Story"></button>
+  <button data-target="memories" aria-label="Memories"></button>
+  <button data-target="quiz" aria-label="Quiz"></button>
+  <button data-target="letter" aria-label="Letter"></button>
+  <button data-target="coupons" aria-label="Coupons"></button>
+  <button data-target="finale" aria-label="Finale"></button>
+</nav>
+
+<button id="toTop" aria-label="Back to top" title="Back to top">↑</button>
+
+<div class="hearts-float" id="heartsFloat" aria-hidden="true"></div>
+
+<main class="wrap">
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="blob blob-1"></div><div class="blob blob-2"></div>
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow reveal">psst… keep scrolling</span>
+        <h1 id="heroTitle"><span class="mask"><span class="mask-in">Hai <span class="hand" style="font-size:1.1em">Nur Farisha Idayu,</span></span></span><span class="mask"><span class="mask-in">can I keep you forever?</span></span></h1>
+        <p class="lead reveal">October. A place nobody expects much from. Then you. Texts, curiosity, more texts. She said ten minutes. It lasted hours. I was at my lowest after work and you just stayed. That is when I knew. I'm Bell, 25, and this page is me proving it. Keep scrolling. It gets good.</p>
+        <div class="sticker-row reveal">
+          <span class="sticker">8 stops. 1 quiz. 0 chill</span>
+          <span class="sticker">12pm to 3am gang</span>
+          <span class="sticker">free coupons inside</span>
+        </div>
+        <div class="reveal">
+          <p class="hand" style="font-size:24px;margin:20px 0 10px">sealed. tap to unseal:</p>
+          <div class="seal-row">
+            <button class="seal" type="button"><span>WHY 8 NOV BEAT 21 NOV</span><em>fate walked in early</em></button>
+            <button class="seal" type="button"><span>WHAT I CALL YOU IN MY HEAD</span><em>mine. you knew.</em></button>
+            <button class="seal" type="button"><span>WHAT WAITS AT THE BOTTOM</span><em>a question with one right answer</em></button>
+          </div>
+        </div>
+      </div>
+      <div class="hero-card reveal" id="heroCard">
+        <figure class="polaroid" style="margin:0">
+          <div class="ph">
+            <img src="farisha-cafe.jpg" alt="Farisha at a cafe with pizza" loading="eager" fetchpriority="high" decoding="async" width="1200" height="1600">
+          </div>
+          <figcaption><span>my favourite person to think about</span><span>♥ 01</span></figcaption>
+        </figure>
+        <div style="display:flex;gap:10px;margin-top:16px">
+          <div style="flex:1;background:var(--cream-2);border-radius:16px;padding:12px 16px"><div style="font-size:12px;color:var(--muted);font-weight:700;letter-spacing:1px">SMILES CAUSED</div><div id="statSmiles" style="font-weight:800;font-size:24px">0</div></div>
+          <div style="flex:1;background:var(--lav-soft);border-radius:16px;padding:12px 16px"><div style="font-size:12px;color:var(--muted);font-weight:700;letter-spacing:1px">REASONS INSIDE</div><div style="font-weight:800;font-size:24px">6</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack">
+    <span>keep scrolling ♡ it gets good ♡ made by bell ♡ zero chill ♡ sayang inside ♡ &nbsp;</span>
+    <span>keep scrolling ♡ it gets good ♡ made by bell ♡ zero chill ♡ sayang inside ♡ &nbsp;</span>
+  </div></div>
+
+  <!-- REASONS -->
+  <section id="reasons">
+    <span class="eyebrow reveal">01 · why you</span>
+    <h2 class="reveal">Six reasons <span class="hand">I'm clingy over you.</span></h2>
+    <p class="lead reveal">Not creepy clingy. The <em>Velcro Bell™</em> kind. Tap each card. They wiggle if you poke them.</p>
+    <div class="grid-3" id="reasonGrid">
+      <div class="reason reveal"><div class="reason-inner"><div class="num">01</div><h3>You listen like it's your job</h3><p>Vulnerable Bell, rambling at 1am energy, and you with the “tell me more.” Hours. My nervous system finally exhaled. Who even ARE you. (Hired. Permanent position.)</p></div><span class="tap">poke me ♥</span></div>
+      <div class="reason reveal"><div class="reason-inner"><div class="num">02</div><h3>You expand my menu, then my world</h3><p>I don't try new food. That's the rule. Then you, makan petang, and suddenly I'm a mee-tarik guy. Next rule to break: TBD. I'm scared.</p></div><span class="tap">poke me ♥</span></div>
+      <div class="reason reveal"><div class="reason-inner"><div class="num">03</div><h3>Beautifully blur</h3><p>Rule was number-only-if-we-meet. We met and forgot. Your brain: pretty. My brain: same. Collected it next day. Zero regrets.</p></div><span class="tap">poke me ♥</span></div>
+      <div class="reason reveal"><div class="reason-inner"><div class="num">04</div><h3>Hand-hold initiator era</h3><p>15 hours wasn't enough so we held hands at the end. YESSSIRRR. My hand has since filed for permanent residency.</p></div><span class="tap">poke me ♥</span></div>
+      <div class="reason reveal"><div class="reason-inner"><div class="num">05</div><h3>Your insecurities? Kiss them all</h3><p>All the parts you hate? I see opposite. That voice in your head saying otherwise is an unreliable narrator. You say “ew”, I say “cutie”. I would kiss every insecurity away until you roll your eyes and go “Bellllll stoppp.” Then I’ll do it again.</p></div><span class="tap">poke me ♥</span></div>
+      <div class="reason reveal"><div class="reason-inner"><div class="num">06</div><h3>27 > 25 and I love it</h3><p>Okay yes you’re older. 2 years = 730 days more wisdom, 730 days more scolding me hahaha. You’re my kakak, my baby, my boss, my mine. I’m your baby boy with a big possessive heart. Mine mine mine. Intentional. Forever.</p></div><span class="tap">poke me ♥</span></div>
+    </div>
+    <p class="hand next-tease reveal">psst: voting booth next. choose wisely.</p>
+  </section>
+
+  <!-- AGE GAP -->
+  <section id="gap" style="padding-top:24px">
+    <div class="reveal gapcard" style="background:white;border-radius:28px;padding:32px 28px;box-shadow:0 20px 60px rgba(242,92,132,.14);border:1px solid rgba(0,0,0,.06);transform:rotate(-.6deg)">
+      <span class="eyebrow">⚖️ the 2-year investigation ⚖️</span>
+      <h2 style="margin:12px 0">25 vs 27: <span class="hand">who wins?</span></h2>
+      <p class="lead" style="margin:0 0 18px">Scientific findings by Dr. Bell (PhD in Sayangology). Mash your team button. Loser belanja makan.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px">
+        <div style="background:var(--cream-2);border-radius:20px;padding:20px;text-align:center">
+          <div style="font-size:40px">🧢</div>
+          <div style="font-weight:800;font-size:18px">Team Bell, 25,<br>Baby</div>
+          <div style="font-size:13px;color:var(--muted)">young, hungry (literally), clingy pro</div>
+          <div id="bellScore" style="font-size:44px;font-weight:800;margin:8px 0">0</div>
+          <button class="btn btn-primary" id="bellBtn" style="width:100%;justify-content:center">Vote Bell ♥</button>
+        </div>
+        <div style="background:var(--lav-soft);border-radius:20px;padding:20px;text-align:center">
+          <div style="font-size:40px">👑</div>
+          <div style="font-weight:800;font-size:18px">Team Farisha, 27,<br>Boss Baby</div>
+          <div style="font-size:13px;color:var(--muted)">wise, pretty, always right (allegedly)</div>
+          <div id="faraScore" style="font-size:44px;font-weight:800;margin:8px 0">0</div>
+          <button class="btn" id="faraBtn" style="width:100%;justify-content:center;background:white;color:var(--ink);border:1px solid rgba(0,0,0,.12)">Vote Kakak ♥</button>
+        </div>
+      </div>
+      <p id="gapVerdict" class="hand" style="font-size:26px;text-align:center;margin:18px 0 0">psst… no matter who wins, Bell still kisses the winner</p>
+    </div>
+    <p class="hand next-tease reveal">okay. story time. for real this time.</p>
+  </section>
+
+  <!-- STORY -->
+  <section id="story">
+    <span class="eyebrow reveal">02 · how fate did it</span>
+    <h2 class="reveal">Bumble plot twist, <span class="hand">now we’re us.</span></h2>
+    <p class="lead reveal">October → <span class="today">today</span>. Don’t blink, it’s a rom-com with mee. Scroll slowly.</p>
+    <div class="timeline">
+      <div class="t-line"><div class="t-fill" id="tFill"></div></div>
+      <div class="t-item reveal"><div class="dot"><b>1</b></div><div class="t-card"><small>October (date? don't ask, I forgot hahaha)</small><h3 style="margin:6px 0">Matched where no one expects much</h3><p>Bumble. Land of “hi” and ghosts. But we got curious. Text. Text MORE. Days pass. Fate intertwined in the most least expected place, and we chose to be together. Slay.</p></div></div>
+      <div class="t-item reveal"><div class="dot"><b>2</b></div><div class="t-card"><small>The trigger call</small><h3 style="margin:6px 0">“Ten minutes only,” she said. Hours happened</h3><p>Straight after work, lowest I had been in a while. She said ten minutes only. We both know how that ended. Hours of talking, laughing, spilling everything. Nobody wanted to hang up first. My nervous system went from fight or flight to... oh. Oh no. I want her.</p></div></div>
+      <div class="t-item reveal"><div class="dot"><b>3</b></div><div class="t-card"><small>8 Nov: dating (MY word) / meet up (HER word lol)</small><h3 style="margin:6px 0">Planned 21 Nov, fate said “nah, sooner”</h3><p>Supposedly 21st but we ended up 8th. Your rule: number only if we meet. We met and FORGOT to exchange, smooth 100. Got it next day. Then the day itself. Pizza. Hunting for your baju kurung everywhere, so hard to find but somehow the fun part. Then randomly Putrajaya and a twin bicycle. TWIN BICYCLE. Crazy good, happy hormones everywhere, legs dead, worth it absolutely. Oh, and we held hands. YESSSIRRR.</p></div></div>
+      <div class="t-item reveal"><div class="dot"><b>4</b></div><div class="t-card"><small>9 Nov: makan petang, the sequel</small><h3 style="margin:6px 0">Bell tries mee tarik?! Breaking news</h3><p>Next day AGAIN. Craziest part of my life fr. Me, Mr. Picky, trying mee tarik for the first time WITH YOU. Something I never thought I want and could. With you I could. Crazyyy. You unlocked a new Bell.</p></div></div>
+      <div class="t-item reveal"><div class="dot"><b>5</b></div><div class="t-card"><small>8 Nov → <span class="today">today</span>: the montage</small><h3 style="margin:6px 0">Fun, intimate, chaos, us</h3><p>First meet unlocked something. Since then, honestly a stupid amount of time together. Late chats, night air, silly hats, KL sidewalks. So much till <span class="today">today</span>. You laugh, I laugh harder. You pout, I melt. Repeat.</p></div></div>
+      <div class="t-item reveal"><div class="dot"><b>6</b></div><div class="t-card"><small>Now, the possessive (cute one)</small><h3 style="margin:6px 0">Mine, mine, and mine. Intentional x3</h3><p>I wanna make you mine forever. I’m working on myself to be a better man for you, less play, more pray, more show up. And I want you better for yourself and for me. Team us for better days, okay kakak?</p></div></div>
+    </div>
+    <p class="hand next-tease reveal">receipts below. photographic evidence.</p>
+  </section>
+
+  <!-- MEMORIES -->
+  <section id="memories">
+    <span class="eyebrow reveal">03 · memories</span>
+    <h2 class="reveal">Exhibit A to E: <span class="hand">you being cute.</span></h2>
+    <p class="lead reveal">Drag sideways. Evidence below is undeniable and very laughable. No lawyer can save you.</p>
+    <div class="h-scroll reveal" id="gallery">
+      <figure class="polaroid"><div class="ph"><img src="farisha-cafe.jpg" alt="Cafe date - pizza day" loading="lazy" decoding="async" width="1200" height="1600"></div><figcaption><span>pizza predator ♡</span><span>♥</span></figcaption></figure>
+      <figure class="polaroid"><div class="ph"><img src="farisha-night.jpg" alt="Night selfie together by the water" loading="lazy" decoding="async" width="1200" height="675"></div><figcaption><span>bumble → stumble → cuddle</span><span>♥</span></figcaption></figure>
+      <figure class="polaroid"><div class="ph"><img src="farisha-mee.jpg" alt="Farisha with noodles, funny face" loading="lazy" decoding="async" width="1200" height="1600"></div><figcaption><span>mee-tarik victim no.1</span><span>♥</span></figcaption></figure>
+      <figure class="polaroid"><div class="ph"><img src="farisha-fluffy.jpg" alt="Farisha with fluffy hat being silly" loading="lazy" decoding="async" width="1200" height="1600"></div><figcaption><span>fluffy menace (certified)</span><span>♥</span></figcaption></figure>
+      <figure class="polaroid"><div class="ph"><img src="farisha-kl.jpg" alt="Farisha in KL, white top" loading="lazy" decoding="async" width="1200" height="1600"></div><figcaption><span>KL’s green light = go to her</span><span>♥</span></figcaption></figure>
+    </div>
+    <p class="hand next-tease reveal">pop quiz next. you studied, right?</p>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz">
+    <span class="eyebrow">04 · pop quiz</span>
+    <h2 class="reveal">Prove you <span class="hand">were there.</span></h2>
+    <p class="lead reveal">3 questions. Bell-grade difficulty (easy, I'm biased). No googling, no asking your friends, no "I forgot" like somebody forgot a certain date.</p>
+    <div class="quiz-card reveal">
+      <div class="quiz-top"><span id="quizStep">QUESTION 1/3</span><span id="quizScore">SCORE 0</span></div>
+      <div class="quiz-q" id="quizQ"></div>
+      <div class="quiz-answers" id="quizA"></div>
+      <div id="quizVerdict" style="display:none">
+        <span class="quiz-verdict-big" id="quizVerdictScore">3/3</span>
+        <p id="quizVerdictText" style="opacity:.9"></p>
+        <button class="btn btn-primary magnetic" id="quizRetry">Retake (I can do better)</button>
+      </div>
+    </div>
+    <p class="hand next-tease reveal">an envelope is waiting. open it.</p>
+  </section>
+
+  <!-- LETTER -->
+  <section id="letter">
+    <span class="eyebrow reveal">05 · a letter (pls laugh + cry responsibly)</span>
+    <h2 class="reveal">Tap the envelope. <span class="hand">No refund.</span></h2>
+    <div class="letter-wrap">
+      <div class="envelope reveal" id="envelope" role="button" tabindex="0" aria-label="Open letter">
+        <div class="flap"></div>
+        <div style="position:relative"><div style="font-size:56px">💌</div><div style="font-weight:800;font-size:22px">for farisha (27, wise and hot)</div><div style="opacity:.85">from bell (25, baby and hungry). tap to open</div></div>
+      </div>
+      <div class="paper reveal" id="paper" style="display:none">
+        <div class="hand">Dear Farisha,</div>
+        <p>I choose you, since October, <span class="today">today</span>, and whatever comes next.</p>
+        <p>Thank you for that first call. I was low and bracing for ten minutes. You gave me hours, no judgment, just listening. Thank you for 8 Nov, twelve to three and still too short. For forgetting the number rule together. For holding my hand. For makan petang the next day, when I tried mee tarik for the first time because of you.</p>
+        <p>Now listen. You are beautiful. Everything you hate about yourself, I see the opposite. Brains are terrible mirrors. Lucky you have me, and I have excellent taste. I would kiss every insecurity until you roll your eyes, then I would kiss again. Do not shrink. Not for anyone. Not even for you.</p>
+        <p>I am possessive in the cute way. The you are home way. Mine, and mine, and mine. Forever edition. I am working to be a better man for you, and I want us better together. You better for yourself and for me, me better for you.</p>
+        <p class="hand" style="font-size:28px">Bell (Nabil Zikri), your 25 year old baby</p>
+        <p style="font-size:13px;color:var(--muted)">P.S. This page stays right here. Bad day? Come back. Proof you are adored.</p>
+        <button class="btn btn-primary" id="confettiBtn">Sprinkle confetti (kakak approved) ♥</button>
+      </div>
+    </div>
+    <p class="hand next-tease reveal">free stuff next. claim it all.</p>
+  </section>
+
+  <!-- COUPONS -->
+  <section id="coupons">
+    <span class="eyebrow reveal">06 · redeemable</span>
+    <h2 class="reveal">Coupons with <span class="hand">no expiry.</span></h2>
+    <p class="lead reveal">Tap CLAIM and it's stored forever, on this page and in Bell's brain. No refunds, no take-backs. Terms &amp; conditions by Bell (there are none, you always win).</p>
+    <div class="grid-2">
+      <article class="coupon reveal" data-key="c1">
+        <div class="coupon-main"><h3>1 Slow Kiss, Eyes Closed</h3><p>The kind you have to close your eyes for. No rushing. My rules.</p><p class="fine">Fine print: redeem when the moment feels right. You will know.</p></div>
+        <div class="coupon-stub"><button class="btn btn-primary claim-btn">CLAIM ♥</button></div>
+      </article>
+      <article class="coupon reveal" data-key="c2">
+        <div class="coupon-main"><h3>1 Hug That Lasts Too Long</h3><p>On purpose. In public. Let them stare.</p><p class="fine">Fine print: minimum duration is until you laugh.</p></div>
+        <div class="coupon-stub"><button class="btn btn-primary claim-btn">CLAIM ♥</button></div>
+      </article>
+      <article class="coupon reveal" data-key="c3">
+        <div class="coupon-main"><h3>1 Forehead Kiss That Lingers</h3><p>For the 1am overthinking nights. Prescribed dosage: unlimited.</p><p class="fine">Fine print: side effects include smiling in your sleep.</p></div>
+        <div class="coupon-stub"><button class="btn btn-primary claim-btn">CLAIM ♥</button></div>
+      </article>
+      <article class="coupon reveal" data-key="c4">
+        <div class="coupon-main"><h3>1 Date Night, Your Imagination</h3><p>Hand me one scenario from that imagination of yours. I will stage it.</p><p class="fine">Fine print: costumes optional. Butterflies guaranteed.</p></div>
+        <div class="coupon-stub"><button class="btn btn-primary claim-btn">CLAIM ♥</button></div>
+      </article>
+    </div>
+    <p class="hand next-tease reveal">one last thing. the loud one.</p>
+  </section>
+
+  <!-- FINALE -->
+  <section id="finale" style="padding-bottom:0">
+    <div class="finale reveal">
+      <div style="font-size:14px;letter-spacing:2px;font-weight:700;opacity:.7">★ BUMBLE → 8 NOV → 26 NOV → FOREVER ★</div>
+      <h2>You are <span class="hand" style="color:#FFC8DD">mine, mine, mine.</span></h2>
+      <p style="opacity:.85;max-width:56ch;margin:0 auto">25yo baby says so. 27yo boss baby approved (she has no choice lol). Mash this. Every click is a kiss to your insecurities plus a tiny dopamine hit. Side effects include smiling.</p>
+      <span id="heartCount">0</span>
+      <button class="btn btn-primary magnetic" id="heartBtn">Claim you (lovingly, no escape lol) ♥</button>
+      <div style="margin-top:18px;font-size:14px;opacity:.7">every click = 1 kiss to your insecurities. Bell, 25, clingy and proud</div>
+    </div>
+  </section>
+
+<footer>
+  made with chaos & sayang for <strong>Nur Farisha Idayu (27)</strong> by <strong>Bell (25)</strong> · Oct → <span class="today">today</span> → forever<br>
+  <span style="font-size:12px">age gap 2 years. wisdom gap? debatable. love gap? zero.</span>
+</footer>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollToPlugin.min.js"></script>
+<script>
+// ============ EDIT-ME CONFIG ============
+// Change names / texts here, no coding needed.
+const CONFIG = {
+  herName: "Nur Farisha Idayu",
+  yourName: "Bell (Nabil Zikri)",
+  smilesTarget: 1280
+};
+document.title = "For " + CONFIG.herName;
+
+// Live date: every "today" on the page follows the viewer's actual date, nothing hardcoded.
+const todayStr=new Date().toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
+document.querySelectorAll(".today").forEach(el=>el.textContent=todayStr);
+
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const coarsePointer = window.matchMedia("(pointer: coarse)").matches;
+gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
+// Single motion system: one ease family, token durations, interruptible everywhere
+const MOTION = {fast:.12, base:.25, slow:.5, hero:.9, enter:"expo.out", exit:"power2.in", move:"power2.inOut"};
+gsap.defaults({duration:MOTION.base, ease:MOTION.enter, overwrite:"auto"});
+
+// Loader hands off into hero as one sequence (focal moment, not two separate pops)
+let heroPlayed = false;
+function playHero(){
+  if(heroPlayed) return; heroPlayed = true;
+  const tl = gsap.timeline({defaults:{duration:MOTION.slow, ease:MOTION.enter}});
+  tl.fromTo(".mask-in",{yPercent:reduceMotion?0:110},{yPercent:0,duration:MOTION.hero,stagger:.12},0)
+    .to(".hero .reveal",{autoAlpha:1, y:0, stagger:.08},.15)
+    .fromTo("#heroCard",{rotate:8, y:40, scale:1.05, autoAlpha:0},{rotate:coarsePointer?0:2, y:0, scale:1, autoAlpha:1, duration:MOTION.hero}, "-=.55");
+}
+gsap.set(".reveal",{autoAlpha:0, y: reduceMotion?0:20});
+gsap.set(".mask-in",{yPercent:reduceMotion?0:110});
+window.addEventListener("load", () => {
+  setTimeout(()=>{
+    document.getElementById("loader").classList.add("hide");
+    playHero();
+  }, reduceMotion?50:650);
+  // safety: if load already fired late / images hang, never trap content
+  setTimeout(()=>{ document.getElementById("loader").classList.add("hide"); playHero(); }, 3500);
+  // count up smiles
+  const el = document.getElementById("statSmiles");
+  const obj = {v:0};
+  gsap.to(obj,{v:CONFIG.smilesTarget,duration: reduceMotion?0:1.2,ease:"power1.out",snap:{v:1},
+    onUpdate:()=>el.textContent = Math.round(obj.v).toLocaleString(),
+    scrollTrigger:{trigger:el,start:"top 95%",once:true}});
+});
+
+// Progress bar
+gsap.to("#progress",{scaleX:1,ease:"none",scrollTrigger:{start:0,end:"max",scrub:.3}});
+
+// Section-to-section glide: one helper owns every animated jump (dots, nav, CTAs).
+// autoKill:true hands control back the instant she grabs the scroll herself.
+let gliding=false;
+function glideTo(sel){
+  const el=document.querySelector(sel); if(!el) return;
+  gliding=true;
+  gsap.to(window,{duration:reduceMotion?0:.7,ease:MOTION.move,overwrite:"auto",
+    scrollTo:{y:el,offsetY:84,autoKill:true,onAutoKill:()=>gliding=false},
+    onComplete:()=>{gliding=false}});
+}
+document.addEventListener("click",e=>{
+  const a=e.target.closest('a[href^="#"]'); if(!a) return;
+  const id=a.getAttribute("href"); if(!id||id.length<2||!document.querySelector(id)) return;
+  e.preventDefault(); glideTo(id);
+});
+document.querySelectorAll("#dots button").forEach(b=>b.addEventListener("click",()=>glideTo("#"+b.dataset.target)));
+
+// Section spy: dots always show where she is
+document.querySelectorAll("main section[id]").forEach(sec=>{
+  ScrollTrigger.create({trigger:sec,start:"top 55%",end:"bottom 55%",
+    onToggle:self=>{ if(!self.isActive) return;
+      document.querySelectorAll("#dots button").forEach(b=>b.classList.toggle("on",b.dataset.target===sec.id));
+    }});
+});
+
+// Guided scroll: a scroll that ends at a section edge carries her to the next stop.
+// Mid-reading scrolls are never interrupted. Free scroll where it matters, guided where it counts.
+function edgeHop(dir){
+  if(gliding||reduceMotion) return;
+  const secs=[...document.querySelectorAll("main section[id]")];
+  const vh=innerHeight;
+  let idx=secs.findIndex(s=>{const r=s.getBoundingClientRect();return r.top<=vh/2&&r.bottom>=vh/2});
+  if(idx<0) idx=dir>0?0:secs.length-1;
+  const r=secs[idx].getBoundingClientRect();
+  if(dir>0&&r.bottom<=vh+56&&idx<secs.length-1) glideTo("#"+secs[idx+1].id);
+  else if(dir<0&&r.top>=-56&&idx>0) glideTo("#"+secs[idx-1].id);
+}
+let wDir=0,wTimer=null;
+window.addEventListener("wheel",e=>{wDir=e.deltaY>0?1:-1;clearTimeout(wTimer);wTimer=setTimeout(()=>edgeHop(wDir),170)},{passive:true});
+let tY=null;
+window.addEventListener("touchstart",e=>{tY=e.touches[0].clientY},{passive:true});
+window.addEventListener("touchend",e=>{
+  if(tY==null)return;const dy=tY-e.changedTouches[0].clientY;tY=null;
+  if(Math.abs(dy)<48)return;
+  setTimeout(()=>edgeHop(dy>0?1:-1),70);
+},{passive:true});
+
+// Back to top: appears once she has left the hero
+const toTop=document.getElementById("toTop");
+ScrollTrigger.create({start:600,end:"max",
+  onEnter:()=>toTop.classList.add("show"),
+  onLeaveBack:()=>toTop.classList.remove("show")});
+toTop.addEventListener("click",()=>glideTo("#top"));
+
+// Hero intro is played by playHero() after the loader handoff — no stray from() tweens here.
+
+// Per-section entrances: same token family, a different dialect per stop.
+// (GSAP docs + community wisdom: batch() for groups, scrub only for drift,
+// never pin on mobile, transforms/opacity/clip only, one ease family.)
+if(reduceMotion){
+  gsap.set(".reveal",{autoAlpha:1,y:0,x:0});
+}else{
+  // reasons rise softly with a light cascade — warm/friendly row: small distance, power2.out, quick stagger
+  gsap.set(".reason.reveal",{y:24,scale:.96});
+  ScrollTrigger.batch(".reason.reveal",{start:"top 88%",once:true,
+    onEnter:els=>gsap.to(els,{autoAlpha:1,y:0,scale:1,duration:MOTION.slow,stagger:.06,ease:"power2.out"})});
+  // gap card wipes down like a curtain
+  gsap.set("#gap .gapcard",{clipPath:"inset(0 0 100% 0)",y:0});
+  ScrollTrigger.create({trigger:"#gap",start:"top 75%",once:true,
+    onEnter:()=>gsap.to("#gap .gapcard",{clipPath:"inset(0 0 0% 0)",y:0,autoAlpha:1,duration:.7,ease:MOTION.enter})});
+  // timeline chapters slide in from the right; line draws; dots pop
+  gsap.set(".t-item.reveal",{x:60});
+  ScrollTrigger.batch(".t-item.reveal",{start:"top 90%",once:true,
+    onEnter:els=>gsap.to(els,{autoAlpha:1,x:0,y:0,duration:MOTION.slow,stagger:.09,ease:MOTION.enter})});
+  ScrollTrigger.batch(".t-item.reveal .dot",{start:"top 88%",once:true,
+    onEnter:els=>gsap.fromTo(els,{scale:0},{scale:1,duration:.45,ease:"back.out(1.8)",stagger:.09})});
+  // polaroids get tossed onto the table from above, landing tilted
+  gsap.set(".h-scroll .polaroid",{y:-50,rotation:(i)=>i%2?6:-6,autoAlpha:0});
+  ScrollTrigger.batch(".h-scroll .polaroid",{start:"top 88%",once:true,
+    onEnter:els=>gsap.to(els,{autoAlpha:1,y:0,rotation:(i)=>i%2?2:-2,duration:MOTION.slow,stagger:.09,ease:MOTION.enter})});
+  // quiz card flips in; envelope grows like pulled from a pocket
+  gsap.set(".quiz-card",{rotationY:-14,y:0,autoAlpha:0,transformPerspective:900});
+  ScrollTrigger.create({trigger:".quiz-card",start:"top 80%",once:true,
+    onEnter:()=>gsap.to(".quiz-card",{rotationY:0,y:0,autoAlpha:1,duration:.7,ease:MOTION.enter})});
+  gsap.set("#envelope",{scale:.85,y:0,autoAlpha:0});
+  ScrollTrigger.create({trigger:"#envelope",start:"top 80%",once:true,
+    onEnter:()=>gsap.to("#envelope",{scale:1,y:0,autoAlpha:1,duration:.7,ease:"back.out(1.4)"})});
+  // coupons deal in from alternating sides
+  gsap.set(".coupon.reveal",{x:(i)=>i%2?60:-60,rotation:(i)=>i%2?3:-3});
+  ScrollTrigger.batch(".coupon.reveal",{start:"top 88%",once:true,
+    onEnter:els=>gsap.to(els,{autoAlpha:1,y:0,x:0,rotation:0,duration:MOTION.slow,stagger:.09,ease:MOTION.enter})});
+  // everything else: one quiet rise
+  ScrollTrigger.batch("section .reveal:not(.reason):not(.t-item):not(.hero .reveal):not(.quiz-card):not(#envelope):not(.coupon):not(.gapcard)",{start:"top 88%",once:true,
+    onEnter:els=>gsap.to(els,{autoAlpha:1,y:0,duration:MOTION.slow,stagger:.06,ease:MOTION.enter})});
+  // finale headline pops — the loudest moment on the page
+  ScrollTrigger.create({trigger:"#finale",start:"top 70%",once:true,
+    onEnter:()=>gsap.from("#finale h2 .hand",{scale:.5,autoAlpha:0,duration:.7,ease:"back.out(1.6)"})});
+  // stickers bob gently — tiny amplitude, transform-only
+  gsap.utils.toArray(".sticker").forEach((s,i)=>{
+    gsap.to(s,{y:-6,duration:1.6+i*.25,yoyo:true,repeat:-1,ease:"sine.inOut"});
+  });
+  // scrubbed drift: hero card + blobs float at their own pace (ease none, as docs demand)
+  gsap.to("#heroCard",{yPercent:6,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:1}});
+  gsap.to(".blob-1",{yPercent:18,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:1}});
+  gsap.to(".blob-2",{yPercent:-14,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:1}});
+}
+
+// Floating hearts: capped, slower on touch, paused offscreen
+const floatWrap=document.getElementById("heartsFloat");
+let floatsOn = true;
+new IntersectionObserver(en=>{floatsOn=en[0].isIntersecting},{threshold:0}).observe(document.querySelector(".hero"));
+function spawnFloat(){
+  if(reduceMotion||document.hidden||!floatsOn) return;
+  if(floatWrap.childElementCount>10) return;
+  const s=document.createElement("span");
+  s.textContent=["♥","♡","💗","💕"][Math.floor(Math.random()*4)];
+  s.style.left=Math.random()*100+"vw";
+  s.style.fontSize=(14+Math.random()*22)+"px";
+  s.style.animationDuration=(6+Math.random()*6)+"s";
+  floatWrap.appendChild(s);
+  setTimeout(()=>s.remove(),12000);
+}
+setInterval(spawnFloat, coarsePointer?2000:1000);
+
+// Counting timeline fill
+gsap.to("#tFill",{scaleY:1,ease:"none",scrollTrigger:{trigger:".timeline",start:"top 75%",end:"bottom 60%",scrub:1}});
+
+// Sealed teasers: tap to unblur the answer (progressive reveal, her curiosity does the work)
+document.querySelectorAll(".seal").forEach(s=>s.addEventListener("click",e=>{
+  if(s.classList.contains("open")) return;
+  s.classList.add("open");
+  gsap.fromTo(s,{scale:.98},{scale:1,duration:MOTION.base,ease:MOTION.enter});
+  burst(e.clientX||window.innerWidth/2,e.clientY||200,8);
+}));
+
+// Reason cards: press down, release wiggle + burst (feedback, interruptible)
+document.querySelectorAll(".reason").forEach(card=>{
+  card.addEventListener("pointerdown",()=>gsap.to(card,{scale:.98,duration:MOTION.fast,ease:MOTION.exit}));
+  card.addEventListener("pointerup",e=>{
+    gsap.to(card,{scale:1,duration:MOTION.base,ease:MOTION.enter});
+    gsap.fromTo(card,{rotate:0},{keyframes:{rotate:[-2,2,-1,1,0]},duration:.35,ease:"power2.out"});
+    burst(e.clientX,e.clientY,8);
+  });
+});
+
+// Gallery: native touch scroll stays native; mouse drag only
+const gal=document.getElementById("gallery");
+let down=false,sx=0,sl=0;
+gal.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse")return;down=true;sx=e.clientX;sl=gal.scrollLeft});
+window.addEventListener("pointerup",()=>down=false);
+gal.addEventListener("pointermove",e=>{if(!down||e.pointerType!=="mouse")return;gal.scrollLeft=sl-(e.clientX-sx)});
+
+// Envelope: ONE authored handoff — flap opens, letter rises, hearts pop, gentle confetti
+const env=document.getElementById("envelope"), paper=document.getElementById("paper");
+let letterOpen=false;
+function openLetter(){
+  if(letterOpen){ glideTo("#paper"); return; }
+  letterOpen=true;
+  env.classList.add("open");
+  paper.style.display="block";
+  const tl=gsap.timeline({defaults:{ease:MOTION.enter}});
+  tl.from(paper,{y:32,autoAlpha:0,duration:MOTION.slow})
+    .add(()=>{burst(window.innerWidth/2,Math.min(window.innerHeight*.7,520),22); smallConfetti(36);}, "-=.2");
+  setTimeout(()=>glideTo("#paper"),200);
+}
+env.addEventListener("click",openLetter);
+env.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openLetter()}});
+
+// Finale hearts (no alert — the 27th click gets confetti + a verdict instead)
+let hearts=0;
+const hCount=document.getElementById("heartCount");
+document.getElementById("heartBtn").addEventListener("click",e=>{
+  hearts++;
+  hCount.textContent=hearts;
+  gsap.fromTo(hCount,{scale:1.3},{scale:1,duration:MOTION.base,ease:"back.out(2)"});
+  burst(e.clientX,e.clientY,14);
+  if(hearts===27){ smallConfetti(60); verdict27(); }
+  else if(hearts%10===0) bigConfetti();
+});
+function verdict27(){
+  const d=document.createElement("div");
+  d.textContent="27 clicks! Told you 27 is the lucky number, kakak ♥";
+  d.style.cssText="margin-top:12px;font-weight:700;color:#FFC8DD";
+  hCount.after(d);
+  gsap.from(d,{y:10,autoAlpha:0,duration:MOTION.slow,ease:MOTION.enter});
+}
+document.getElementById("confettiBtn").addEventListener("click",e=>bigConfetti(e));
+
+// Age-gap voting - pure silliness, both win
+let bellVotes=0, faraVotes=0;
+const bellScore=document.getElementById("bellScore"), faraScore=document.getElementById("faraScore"), verdict=document.getElementById("gapVerdict");
+function updateGap(e){
+  if(faraVotes>bellVotes+3) verdict.textContent="okay okay kakak wins… for now. Bell still gets cuddles";
+  else if(bellVotes>faraVotes+3) verdict.textContent="BABY WINS?! Farisha, your 2-year experience failed you lol";
+  else if(bellVotes>0&&bellVotes===faraVotes) verdict.textContent="tie?! soulmates confirmed. both belanja each other makan";
+  else verdict.textContent="psst… no matter who wins, Bell still kisses the winner";
+}
+document.getElementById("bellBtn")?.addEventListener("click",e=>{bellVotes++;bellScore.textContent=bellVotes;gsap.fromTo(bellScore,{scale:1.4},{scale:1,duration:MOTION.base,ease:"back.out(2)"});burst(e.clientX,e.clientY,10);updateGap();});
+document.getElementById("faraBtn")?.addEventListener("click",e=>{faraVotes++;faraScore.textContent=faraVotes;gsap.fromTo(faraScore,{scale:1.4},{scale:1,duration:MOTION.base,ease:"back.out(2)"});burst(e.clientX,e.clientY,10);updateGap();});
+
+// Pop quiz — 3 questions, instant marking, zero mercy
+const QUIZ=[
+  {q:"The “10 minutes je” call lasted…?",a:["Exactly 10 minutes (delusional)","Hours. HOURS. Obviously.","We never called (gaslighting)"],c:1},
+  {q:"First dating lasted…?",a:["12pm → 3am. 15 hours.","A quick coffee (lies)","Technically still ongoing"],c:0},
+  {q:"Picky Bell tried WHAT for the first time?",a:["Pizza (baby food)","Saying no","Mee tarik (!!!)"],c:2},
+];
+let qi=0, qs=0;
+const quizQ=document.getElementById("quizQ"), quizA=document.getElementById("quizA"),
+      quizStep=document.getElementById("quizStep"), quizScore=document.getElementById("quizScore"),
+      quizVerdict=document.getElementById("quizVerdict");
+function renderQ(){
+  quizStep.textContent=`QUESTION ${qi+1}/3`;
+  quizQ.textContent=QUIZ[qi].q;
+  quizA.innerHTML="";
+  quizVerdict.style.display="none";
+  QUIZ[qi].a.forEach((txt,i)=>{
+    const b=document.createElement("button");
+    b.type="button"; b.textContent=txt;
+    b.addEventListener("click",()=>answerQ(b,i));
+    quizA.appendChild(b);
+  });
+  gsap.from("#quizQ",{y:12,autoAlpha:0,duration:MOTION.base,ease:MOTION.enter});
+  gsap.from("#quizA button",{y:14,autoAlpha:0,duration:MOTION.base,stagger:.06,ease:MOTION.enter});
+}
+function answerQ(btn,i){
+  const ok=i===QUIZ[qi].c;
+  [...quizA.children].forEach((b,j)=>{
+    b.disabled=true;
+    if(j===QUIZ[qi].c) b.classList.add("correct");
+    else if(b===btn) b.classList.add("wrong");
+  });
+  if(ok){
+    qs++; quizScore.textContent=`SCORE ${qs}`;
+    gsap.fromTo(quizScore,{scale:1.4},{scale:1,duration:MOTION.base,ease:"back.out(2)"});
+    burst(btn.getBoundingClientRect().left+40,btn.getBoundingClientRect().top,10);
+  }else{
+    gsap.fromTo(btn,{x:0},{keyframes:{x:[-8,8,-6,6,0]},duration:.35,ease:"power2.out"});
+  }
+  setTimeout(()=>{ qi++; qi<QUIZ.length?renderQ():showVerdict(); }, ok?850:1200);
+}
+function showVerdict(){
+  quizQ.textContent="Results are in…";
+  quizA.innerHTML="";
+  quizStep.textContent="FINISHED";
+  document.getElementById("quizVerdictScore").textContent=`${qs}/3`;
+  document.getElementById("quizVerdictText").textContent=
+    qs===3?"Certified Bell expert. Suspicious how well you know us. Oh wait, you were there. Reward: claim any coupon. (They're all free. Shhh.)":
+    qs===2?"So close! Kakak tax applies: one kiss. Payable immediately.":
+    "Bell is disappointed. Sentence: re-read the timeline + one compulsory mee tarik date. No appeal.";
+  quizVerdict.style.display="block";
+  gsap.from("#quizVerdict",{y:16,autoAlpha:0,duration:MOTION.slow,ease:MOTION.enter});
+  if(qs===3) bigConfetti();
+}
+document.getElementById("quizRetry")?.addEventListener("click",()=>{qi=0;qs=0;quizScore.textContent="SCORE 0";renderQ();});
+if(quizQ) renderQ();
+
+// Coupons — claimed once, kept forever (localStorage, no take-backs)
+let claimed={};
+try{claimed=JSON.parse(localStorage.getItem("farisha-coupons")||"{}")}catch(e){claimed={}}
+function stampEl(){const d=document.createElement("div");d.className="stamp";d.textContent="CLAIMED ♥";return d;}
+function paintCoupon(card,animate){
+  const btn=card.querySelector(".claim-btn");
+  btn.textContent="Claimed"; btn.disabled=true;
+  if(!card.querySelector(".stamp")){
+    const s=stampEl(); card.appendChild(s);
+    if(animate) gsap.from(s,{scale:2.4,autoAlpha:0,rotation:30,duration:.5,ease:"back.out(1.6)"});
+  }
+}
+document.querySelectorAll(".coupon").forEach(card=>{
+  const key=card.dataset.key;
+  if(claimed[key]) paintCoupon(card,false);
+  card.querySelector(".claim-btn").addEventListener("click",e=>{
+    if(claimed[key]) return;
+    claimed[key]=1;
+    try{localStorage.setItem("farisha-coupons",JSON.stringify(claimed))}catch(err){}
+    paintCoupon(card,true);
+    burst(e.clientX,e.clientY,12);
+  });
+});
+if(window.matchMedia("(pointer:fine)").matches && !reduceMotion){
+  let last=0;
+  window.addEventListener("pointermove",e=>{
+    const now=performance.now();
+    if(now-last<90) return; last=now;
+    const h=document.createElement("div");
+    h.className="cursor-heart"; h.textContent="♥";
+    h.style.left=e.clientX+"px"; h.style.top=e.clientY+"px";
+    h.style.color=Math.random()>.5?"#F25C84":"#8E7CFF";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),900);
+  });
+  // magnetic buttons
+  document.querySelectorAll(".magnetic").forEach(btn=>{
+    const xTo=gsap.quickTo(btn,"x",{duration:.3,ease:"power3"});
+    const yTo=gsap.quickTo(btn,"y",{duration:.3,ease:"power3"});
+    btn.addEventListener("pointermove",e=>{
+      const r=btn.getBoundingClientRect();
+      xTo((e.clientX-(r.left+r.width/2))*.25);
+      yTo((e.clientY-(r.top+r.height/2))*.25);
+    });
+    btn.addEventListener("pointerleave",()=>{xTo(0);yTo(0)});
+  });
+}
+
+// helpers
+function burst(x,y,n=12){
+  if(reduceMotion) return;
+  for(let i=0;i<n;i++){
+    const d=document.createElement("div");
+    d.textContent=["♥","✦","●"][i%3];
+    d.style.cssText=`position:fixed;left:${x}px;top:${y}px;z-index:96;pointer-events:none;font-size:${12+Math.random()*14}px;color:${["#F25C84","#B8A9FF","#FFB86B","#7BD8A6"][i%4]}`;
+    document.body.appendChild(d);
+    gsap.to(d,{x:(Math.random()-.5)*220,y:(Math.random()-.7)*220,rotate:Math.random()*360,opacity:0,duration:.9+Math.random()*.5,ease:"power2.out",onComplete:()=>d.remove()});
+  }
+}
+function bigConfetti(e){
+  if(reduceMotion) return;
+  smallConfetti(coarsePointer?36:80);
+  if(e) burst(e.clientX,e.clientY,16);
+}
+function smallConfetti(n){
+  if(reduceMotion) return;
+  const colors=["#F25C84","#B8A9FF","#FFD6A5","#95D5B2","#FF8FAB","#FFF1A8"];
+  for(let i=0;i<n;i++){
+    const c=document.createElement("div");
+    c.className="confetti";
+    c.style.left=Math.random()*100+"vw";
+    c.style.background=colors[i%colors.length];
+    c.style.width=(6+Math.random()*6)+"px"; c.style.height=(8+Math.random()*8)+"px";
+    c.style.animationDuration=(2.2+Math.random()*2)+"s";
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),4500);
+  }
+}
+</script>
+</body>
+</html>
