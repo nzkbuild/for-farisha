@@ -2,9 +2,9 @@
 
 Two static pages, no build step. Free hosting on GitHub Pages.
 
-**Live site:** https://nzkbuild.github.io/for-farisha/
-**Source:** https://github.com/nzkbuild/for-farisha
-**Getaway plan:** https://nzkbuild.github.io/for-farisha/trip.html
+- **Live site:** https://nzkbuild.github.io/for-farisha/
+- **Source:** https://github.com/nzkbuild/for-farisha
+- **Getaway plan:** https://nzkbuild.github.io/for-farisha/trip.html
 
 ## 1. Put it on GitHub (2 mins)
 1. Create a new public repo on GitHub, e.g. `for-farisha`
