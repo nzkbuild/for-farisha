@@ -45,7 +45,8 @@ body{
   -webkit-tap-highlight-color:transparent;
 }
 section{scroll-margin-top:92px}
-a:focus-visible,button:focus-visible,[role="button"]:focus-visible{outline:3px solid var(--lav);outline-offset:3px;border-radius:12px}
+a:focus-visible,button:focus-visible,[role="button"]:focus-visible{outline:3px solid var(--pink-ink);outline-offset:3px;border-radius:12px}
+.finale a:focus-visible,.finale button:focus-visible{outline-color:#FFC8DD}
 .btn{min-height:48px}
 @media(pointer:coarse){.btn{min-height:52px;padding:14px 24px}}
 ::selection{background:var(--pink); color:white}
@@ -73,13 +74,13 @@ nav a:hover{background:var(--lav-soft)}
   display:inline-flex;align-items:center;gap:8px;transition:transform var(--motion-fast) ease, box-shadow var(--motion-base) ease;
   text-decoration:none;
 }
-.btn-primary{background:linear-gradient(135deg,var(--pink-deep),#FF9E7D);box-shadow:0 10px 24px rgba(242,92,132,.35)}
+.btn-primary{background:linear-gradient(135deg,#C9355F,#B02A52);box-shadow:0 10px 24px rgba(242,92,132,.35)}
 .btn-primary:hover{transform:translateY(-2px)}
 .btn:active{transform:scale(.97)}
 #dots{position:fixed;right:14px;top:50%;transform:translateY(-50%);z-index:60;display:flex;flex-direction:column;gap:10px}
 #dots button{width:12px;height:12px;border-radius:50%;border:2px solid var(--pink-deep);background:transparent;cursor:pointer;padding:0;opacity:.55;transition:transform var(--motion-fast) ease,background var(--motion-base) ease,opacity var(--motion-base) ease}
 #dots button.on{background:var(--pink-deep);opacity:1;transform:scale(1.35)}
-@media(max-width:700px){#dots{right:8px}#dots button{width:10px;height:10px}}
+@media(max-width:700px){#dots{display:none}}
 button,a,.reason,.seal,#envelope,.coupon{touch-action:manipulation}
 #toTop{position:fixed;right:14px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:60;width:48px;height:48px;border-radius:50%;border:2px solid var(--pink-deep);background:rgba(255,255,255,.94);color:var(--pink-ink);font-size:20px;font-weight:700;cursor:pointer;box-shadow:0 10px 24px rgba(242,92,132,.25);opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity var(--motion-base) ease,transform var(--motion-base) ease,visibility var(--motion-base)}
 #toTop.show{opacity:1;visibility:visible;transform:none}
@@ -128,7 +129,6 @@ img{max-width:100%}
   .t-card{padding:16px 18px}
   .quiz-card{padding:24px 20px}
   .finale{padding:40px 18px}
-  #dots{right:6px}
   .envelope{min-height:280px}
 }
 @media(min-width:701px) and (max-width:1020px){
@@ -246,6 +246,17 @@ footer{padding:24px 0 max(48px,env(safe-area-inset-bottom));color:#6F6270;font-s
 .seal em{font-style:normal;font-weight:600;font-size:16px;filter:blur(7px);transition:filter .5s ease;user-select:none}
 .seal.open em{filter:blur(0)}
 .next-tease{font-size:24px;text-align:center;margin:30px 0 0;transform:rotate(-1deg)}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:0 0 24px}
+.hero-cta span{font-size:13px;color:var(--muted);font-weight:600}
+.trip-teaser{display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center;background:white;border-radius:24px;padding:24px;box-shadow:var(--shadow);border:1px solid rgba(0,0,0,.06);margin-top:24px}
+.trip-teaser h3{margin:0 0 4px;font-size:20px}
+.trip-teaser p{margin:0;color:var(--muted);font-size:14px}
+.trip-when{background:linear-gradient(135deg,var(--pink),var(--lav));color:var(--ink);border-radius:18px;padding:18px 22px;text-align:center;min-width:132px}
+.trip-when span{display:block;font-size:30px;font-weight:800;line-height:1;letter-spacing:-.02em}
+.trip-when small{display:block;margin-top:6px;font-size:11px;font-weight:700;letter-spacing:1.5px}
+.trip-chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.trip-chips span{background:var(--cream-2);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600}
+@media(max-width:700px){.trip-teaser{grid-template-columns:1fr;text-align:center;gap:18px}.trip-when{justify-self:center}.trip-chips{justify-content:center}.trip-teaser .btn{justify-content:center}}
 /* loader */
 #loader{position:fixed;inset:0;background:var(--cream);z-index:100;display:grid;place-items:center;transition:opacity .5s, visibility .5s}
 #loader.hide{opacity:0;visibility:hidden}
@@ -284,6 +295,7 @@ html.js noscript .reveal{visibility:visible}
   <button data-target="quiz" aria-label="Quiz"></button>
   <button data-target="letter" aria-label="Letter"></button>
   <button data-target="coupons" aria-label="Coupons"></button>
+  <button data-target="getaway" aria-label="Getaway plan"></button>
   <button data-target="finale" aria-label="Finale"></button>
 </nav>
 
@@ -301,9 +313,13 @@ html.js noscript .reveal{visibility:visible}
         <h1 id="heroTitle"><span class="mask"><span class="mask-in">Hai <span class="hand" style="font-size:1.1em">Nur Farisha Idayu,</span></span></span><span class="mask"><span class="mask-in">can I keep you forever?</span></span></h1>
         <p class="lead reveal">October. A place nobody expects much from. Then you. Texts, curiosity, more texts. She said ten minutes. It lasted hours. I was at my lowest after work and you just stayed. That is when I knew. I'm Bell, 25, and this page is me proving it. Keep scrolling. It gets good.</p>
         <div class="sticker-row reveal">
-          <span class="sticker">8 stops. 1 quiz. 0 chill</span>
+          <span class="sticker">9 stops. 1 quiz. 0 chill</span>
           <span class="sticker">12pm to 3am gang</span>
           <span class="sticker">free coupons inside</span>
+        </div>
+        <div class="reveal hero-cta">
+          <a class="btn btn-primary" href="trip.html">Our little getaway ♥</a>
+          <span>11–12 Dec 2026 · full plan inside</span>
         </div>
         <div class="reveal">
           <p class="hand" style="font-size:24px;margin:20px 0 10px">sealed. tap to unseal:</p>
@@ -473,7 +489,24 @@ html.js noscript .reveal{visibility:visible}
         <div class="coupon-stub"><button class="btn btn-primary claim-btn">CLAIM ♥</button></div>
       </article>
     </div>
-    <p class="hand next-tease reveal">one last thing. the loud one.</p>
+    <p class="hand next-tease reveal">next stop: our little getaway.</p>
+  </section>
+
+  <!-- GETAWAY -->
+  <section id="getaway">
+    <span class="eyebrow reveal">07 · next stop</span>
+    <h2 class="reveal">11–12 December: <span class="hand">our little getaway.</span></h2>
+    <p class="lead reveal">Two days, one night. Groceries, cooking, drawing, movies, animals and a sunset. The full plan is on its own page, with the budget and every little detail.</p>
+    <div class="trip-teaser reveal">
+      <div class="trip-when"><span>11–12</span><small>DEC 2026</small></div>
+      <div>
+        <h3>2 days. 1 night. Just us.</h3>
+        <p>Grocery run → cooking together → movie + skincare night → homemade brunch → Farm in the City → Port Dickson sunset.</p>
+        <div class="trip-chips"><span>🏠 Airbnb</span><span>🎨 Drawing night</span><span>🐰 Farm in the City</span><span>🌅 Sunset</span></div>
+      </div>
+      <a class="btn btn-primary" href="trip.html">Open the plan ♥</a>
+    </div>
+    <p class="hand next-tease reveal">okay. one last thing. the loud one.</p>
   </section>
 
   <!-- FINALE -->
@@ -489,7 +522,7 @@ html.js noscript .reveal{visibility:visible}
   </section>
 
 <footer>
-  made with chaos & sayang for <strong>Nur Farisha Idayu (27)</strong> by <strong>Bell (25)</strong> · Oct → <span class="today">today</span> → forever<br>
+  made with chaos &amp; sayang for <strong>Nur Farisha Idayu (27)</strong> by <strong>Bell (25)</strong> · Oct → <span class="today">today</span> → forever<br>
   <span style="font-size:12px">age gap 2 years. wisdom gap? debatable. love gap? zero.</span>
 </footer>
 </main>

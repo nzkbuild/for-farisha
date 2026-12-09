@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#FFFBF4">
+<title>Our Little Getaway · 11–12 December 2026</title>
+<meta name="description" content="Two days, one night, just us. The full plan for 11–12 December 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FFFBF4;
+  --cream-2:#FFF4E8;
+  --ink:#3A2E39;
+  --muted:#564758;
+  --pink:#FF8FAB;
+  --pink-deep:#F25C84;
+  --lav:#B8A9FF;
+  --lav-soft:#E9E3FF;
+  --mint:#BFEAD5;
+  --peach:#FFD6A5;
+  --card:#ffffff;
+  --pink-ink:#B8335F;
+  --shadow:0 20px 60px rgba(242,92,132,.14), 0 8px 24px rgba(58,46,57,.08);
+  --ease:cubic-bezier(.16,1,.3,1);
+  --bar:76px;
+}
+*{box-sizing:border-box}
+html,body{overflow-x:hidden;overflow-x:clip;max-width:100%}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bar) + 20px)}
+body{
+  margin:0;background:var(--cream);color:var(--ink);
+  font-family:Poppins,system-ui,-apple-system,sans-serif;line-height:1.6;
+  padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);
+  -webkit-tap-highlight-color:transparent;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+}
+img{max-width:100%;display:block}
+a:focus-visible,button:focus-visible{outline:3px solid var(--pink-ink);outline-offset:3px;border-radius:12px}
+::selection{background:var(--pink);color:white}
+.skip{position:fixed;left:12px;top:-80px;z-index:100;background:var(--ink);color:white;padding:12px 18px;border-radius:12px;font-weight:700;text-decoration:none}
+.skip:focus{top:12px}
+#day1:focus{outline:none}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+#progress{position:fixed;inset:0 auto auto 0;height:3px;width:100%;transform:scaleX(0);transform-origin:0 50%;background:linear-gradient(90deg,var(--pink),var(--lav),var(--peach));z-index:90}
+body::before{content:"";position:fixed;inset:0 0 auto;height:calc(var(--bar) + 8px);background:var(--cream);z-index:75;pointer-events:none}
+.topbar{
+  position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:80;
+  width:min(1120px,calc(100% - 32px));
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  background:rgba(255,251,244,.96);backdrop-filter:blur(14px);
+  border:1px solid rgba(58,46,57,.08);border-radius:999px;padding:8px 10px 8px 18px;
+  box-shadow:0 10px 30px rgba(58,46,57,.10);
+}
+.brand{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-weight:700;font-size:14px;white-space:nowrap}
+.brand b{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--pink),var(--lav));color:white;font-size:14px}
+.links{display:flex;align-items:center;gap:2px}
+.links a{text-decoration:none;color:var(--ink);font-size:13px;font-weight:600;padding:9px 13px;border-radius:999px;min-height:40px;display:inline-flex;align-items:center}
+.links a:is(:target-current,.target-current){background:var(--lav-soft);font-weight:700}
+.links a:hover{background:var(--cream-2)}
+@media(hover:hover){.links a:hover{background:var(--cream-2)}}
+.wrap{width:min(1000px,calc(100% - 32px));margin:0 auto}
+main{padding-top:calc(var(--bar) + 44px)}
+section{padding:48px 0 16px}
+.hero{position:relative;padding-top:24px}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.hero-grid>*{min-width:0}
+.blob{position:absolute;z-index:-1;filter:blur(2px);pointer-events:none}
+.blob-1{width:440px;height:440px;right:-100px;top:-80px;background:radial-gradient(circle at 30% 30%,#FFD6E0,transparent 65%),radial-gradient(circle at 70% 70%,#E9E3FF,transparent 60%);border-radius:38% 62% 63% 37%/41% 44% 56% 59%}
+.eyebrow{display:inline-block;transform:rotate(-1.2deg);font-family:Caveat,cursive;font-size:21px;font-weight:700;color:var(--pink-ink);background:white;border:1px solid rgba(242,92,132,.25);padding:4px 16px;border-radius:999px}
+h1,h2,h3,h4{line-height:1.15;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,7vw,76px);line-height:1.02;margin:18px 0 14px}
+h2{font-size:clamp(28px,4.5vw,48px);margin:10px 0 12px}
+h3{font-size:19px}
+h4{font-size:13px}
+.hand{font-family:Caveat,cursive;font-weight:700;color:var(--pink-ink);letter-spacing:0}
+.lead{font-size:clamp(16px,2vw,18px);color:#5C4F5B;max-width:62ch;margin:0}
+.hero .lead{font-size:clamp(16px,2vw,19px)}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.stat{background:white;border:1px solid rgba(58,46,57,.07);border-radius:16px;padding:10px 16px;min-width:104px}
+.stat b{display:block;font-size:22px;line-height:1.2;font-variant-numeric:tabular-nums}
+.stat span{font-size:12px;font-weight:600;color:var(--muted)}
+.polaroid{background:white;padding:12px 12px 16px;border-radius:18px;box-shadow:var(--shadow);border:1px solid #f0e6e2;margin:0;transform:rotate(2deg)}
+.polaroid .ph{border-radius:12px;overflow:hidden;aspect-ratio:4/3;background:var(--lav-soft)}
+.polaroid img{width:100%;height:100%;object-fit:cover;outline:1px solid rgba(0,0,0,.1);outline-offset:-1px}
+.polaroid figcaption{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:10px;font-family:Caveat,cursive;font-size:20px;line-height:1.2}
+.day{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:8px}
+.day-badge{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#FFF6E9;border-radius:999px;padding:8px 16px;font-size:12px;font-weight:700;letter-spacing:.08em}
+.day-date{font-family:Caveat,cursive;font-size:22px;color:var(--pink-ink);font-weight:700}
+.day-sub{color:var(--muted);font-size:15px;margin:0 0 18px}
+.strategy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.stop{background:white;border:1px solid rgba(58,46,57,.06);border-radius:20px;padding:22px;box-shadow:0 10px 30px rgba(58,46,57,.06);min-width:0}
+.stop-time{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--pink-ink);background:var(--cream-2);border-radius:999px;padding:4px 10px;margin-bottom:12px}
+.stop h3{font-size:18px;margin-bottom:10px}
+.stop ul{margin:0;padding-left:18px;display:grid;gap:7px;color:#4B3F4C;font-size:14.5px;line-height:1.55}
+.stop li::marker{color:var(--pink-deep)}
+.budget-grid{display:grid;grid-template-columns:1.35fr .65fr;gap:16px;align-items:start;margin-top:8px}
+.card{background:white;border:1px solid rgba(58,46,57,.06);border-radius:20px;padding:22px;box-shadow:0 10px 30px rgba(58,46,57,.06);min-width:0}
+.card h3{font-size:18px;margin-bottom:12px}
+.table-scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+caption{text-align:left}
+th,td{padding:11px 4px;border-bottom:1px solid #F1E6E4;text-align:left;vertical-align:top}
+thead th{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--pink-ink);border-bottom:2px solid #F3D9E1;padding-top:0}
+tfoot th,tfoot td{border-bottom:0;font-weight:800;font-size:15px;padding-top:14px}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;padding-left:16px}
+.food-amount{font-size:42px;font-weight:800;line-height:1;color:var(--pink-ink);margin:6px 0 8px;font-variant-numeric:tabular-nums}
+.food-card p{margin:0;font-size:14px;color:var(--muted)}
+.contrib{margin-top:16px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.contrib article{background:var(--cream-2);border-radius:16px;padding:16px;min-width:0}
+.contrib article:nth-child(2){background:var(--lav-soft)}
+.contrib article:nth-child(3){background:#F3FBF6}
+.contrib article.total{background:var(--ink);color:#FFF6E9}
+.contrib .contrib-label{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--pink-ink);margin-bottom:4px}
+.contrib article.total .contrib-label{color:#FFC8DD}
+.contrib .amount{font-size:24px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.contrib p{margin:2px 0 0;font-size:12.5px;color:var(--muted)}
+.contrib article.total p{color:#E9DDE6}
+.note{font-size:12.5px;color:var(--muted);margin:14px 0 0}
+.reminder{background:linear-gradient(160deg,#2E2130,#3E2A3A);color:#FFF4E8;border-radius:24px;padding:44px 32px;margin-top:16px;position:relative;overflow:hidden}
+.reminder h2{color:white;font-size:clamp(28px,4.5vw,44px)}
+.reminder-eyebrow{background:#FFF6E9;border-color:transparent}
+.reminder-hand{color:#FFC8DD}
+.budget-lead{margin-bottom:18px}
+.reminder p{color:#EDE1EA;max-width:62ch;margin:0 0 12px;font-size:16px}
+.reminder .sign{font-family:Caveat,cursive;font-size:30px;color:#FFC8DD;margin:18px 0 0}
+.reminder .little{font-size:14px;color:#FFC8DD;opacity:.9;margin-top:4px}
+.end{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:32px 0 8px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:13px 24px;border-radius:999px;text-decoration:none;font-weight:700;font-size:15px;background:var(--ink);color:white;border:0;cursor:pointer}
+.btn-primary{background:linear-gradient(135deg,#C9355F,#B02A52);box-shadow:0 10px 24px rgba(242,92,132,.35)}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:scale(.98)}
+footer{padding:24px 0 max(48px,env(safe-area-inset-bottom));color:#6F6270;font-size:13px;text-align:center;line-height:1.7}
+.back-link{font-size:13px;color:var(--muted);text-decoration:none;font-weight:600;padding:10px 0;display:inline-flex;align-items:center;min-height:44px}
+.back-link:hover{text-decoration:underline}
+@media(max-width:860px){
+  .hero-grid{grid-template-columns:1fr;gap:28px}
+  .hero-card{max-width:380px;transform:rotate(1.2deg)}
+  .strategy{grid-template-columns:1fr 1fr}
+  .budget-grid{grid-template-columns:1fr}
+  .contrib{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:640px){
+  :root{--bar:64px}
+  .topbar{top:8px;width:calc(100% - 16px);padding:6px 6px 6px 12px}
+  .brand{font-size:13px}
+  .brand b{width:28px;height:28px}
+  .links a{font-size:12px;padding:8px 9px}
+  main{padding-top:calc(var(--bar) + 28px)}
+  h1{font-size:clamp(38px,12vw,58px)}
+  .strategy{grid-template-columns:1fr}
+  .contrib{grid-template-columns:1fr 1fr}
+  .stats{display:grid;grid-template-columns:1fr 1fr}
+  .stats .stat:last-child{grid-column:1/-1}
+  .stop{padding:18px}
+  .card{padding:18px}
+  .reminder{padding:32px 20px;border-radius:20px}
+  .end{align-items:center;flex-direction:column}
+  .end .btn{width:100%}
+}
+@media(max-width:380px){
+  .links a{padding:8px 6px;font-size:11.5px}
+  .contrib{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<a class="skip" href="#day1">Skip to the plan</a>
+
+<nav class="topbar" aria-label="Trip plan">
+  <a class="brand" href="index.html" aria-label="For Farisha, back to her page"><b aria-hidden="true">♥</b><span>for farisha</span></a>
+  <div class="links">
+    <a href="#day1">Day 1</a>
+    <a href="#day2">Day 2</a>
+    <a href="#budget">Budget</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <header class="hero" id="top">
+    <div class="blob blob-1" aria-hidden="true"></div>
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">2 days · 1 night · 11–12 Dec 2026</span>
+        <h1>Our little <span class="hand">getaway.</span></h1>
+        <p class="lead">A little escape from our usual routine. Just us, good food, fun activities, cooking, movies and a little adventure. ❤️</p>
+        <div class="stats">
+          <div class="stat"><b>2</b><span>days</span></div>
+          <div class="stat"><b>1</b><span>night</span></div>
+          <div class="stat"><b>RM300</b><span>combined budget</span></div>
+        </div>
+      </div>
+      <figure class="polaroid hero-card">
+        <div class="ph"><img src="farisha-night.jpg" alt="Bell and Farisha together at night by the water" width="1200" height="675" fetchpriority="high" decoding="async"></div>
+        <figcaption><span>soon: us, somewhere quiet</span><span>♥</span></figcaption>
+      </figure>
+    </div>
+  </header>
+
+  <section id="day1" tabindex="-1" aria-labelledby="day1-title">
+    <div class="day">
+      <span class="day-badge">DAY 1</span>
+      <span class="day-date">11 December</span>
+    </div>
+    <h2 id="day1-title">Grocery shopping, creativity <span class="hand">&amp; cozy night.</span></h2>
+    <p class="day-sub">Slow morning, full basket, then nowhere to be but with each other.</p>
+    <div class="strategy">
+      <article class="stop">
+        <span class="stop-time">Morning</span>
+        <h3>Breakfast &amp; the grocery run</h3>
+        <ul>
+          <li>Breakfast together.</li>
+          <li>Head out for grocery shopping (Jaya Grocer / nearby grocery shop).</li>
+          <li>Buy ingredients for dinner, tomorrow’s brunch and snacks.</li>
+          <li>Get drawing materials and anything else we need.</li>
+        </ul>
+      </article>
+      <article class="stop">
+        <span class="stop-time">Afternoon</span>
+        <h3>Check in &amp; create</h3>
+        <ul>
+          <li>Head to our Airbnb and check in.</li>
+          <li>Unpack and settle down.</li>
+          <li>Spend some time drawing, painting and doing little creative activities together.</li>
+          <li>Prepare and cook our dinner.</li>
+        </ul>
+      </article>
+      <article class="stop">
+        <span class="stop-time">Evening &amp; night</span>
+        <h3>Dinner, movie, skincare</h3>
+        <ul>
+          <li>Enjoy dinner together.</li>
+          <li>Movie night (free!).</li>
+          <li>Skincare session using our own skincare products.</li>
+          <li>Chill, talk, laugh and enjoy our time together.</li>
+          <li>Prepare some ingredients for tomorrow’s breakfast before sleeping.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="day2" aria-labelledby="day2-title">
+    <div class="day">
+      <span class="day-badge">DAY 2</span>
+      <span class="day-date">12 December</span>
+    </div>
+    <h2 id="day2-title">Homemade brunch, animals <span class="hand">&amp; sunset chasing.</span></h2>
+    <p class="day-sub">One last slow breakfast, then a small adventure before home.</p>
+    <div class="strategy">
+      <article class="stop">
+        <span class="stop-time">Morning</span>
+        <h3>Brunch &amp; check out</h3>
+        <ul>
+          <li>Wake up and prepare our homemade breakfast together.</li>
+          <li>Enjoy our brunch.</li>
+          <li>Clean up and pack our belongings.</li>
+          <li>Check out around 11 AM – 12 PM.</li>
+        </ul>
+      </article>
+      <article class="stop">
+        <span class="stop-time">Afternoon</span>
+        <h3>Farm in the City</h3>
+        <ul>
+          <li>Head to Farm in the City.</li>
+          <li>Explore, see the animals and take cute pictures together.</li>
+          <li>Have some makan petang / evening tea.</li>
+        </ul>
+      </article>
+      <article class="stop">
+        <span class="stop-time">Evening &amp; night</span>
+        <h3>Port Dickson sunset</h3>
+        <ul>
+          <li>Drive towards Port Dickson.</li>
+          <li>Find a nice beach spot.</li>
+          <li>Enjoy the sunset, sea breeze and beach view.</li>
+          <li>Take pictures and spend some quiet time together.</li>
+          <li>Head back home safely.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="budget" aria-labelledby="budget-title">
+    <span class="eyebrow">the money part</span>
+    <h2 id="budget-title">Our little <span class="hand">budget plan.</span></h2>
+    <p class="lead budget-lead">Shared activities come to RM200. Food is RM100, covered by Farisha. Together, RM300.</p>
+    <div class="budget-grid">
+      <div class="card">
+        <h3>Shared activities</h3>
+        <div class="table-scroll">
+          <table>
+            <caption class="sr-only">Shared activities budget for 11–12 December 2026</caption>
+            <thead>
+              <tr><th scope="col">Expense</th><th scope="col" class="num">Budget</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Airbnb</th><td class="num">RM80</td></tr>
+              <tr><th scope="row">Drawing materials</th><td class="num">RM10</td></tr>
+              <tr><th scope="row">Farm in the City (2 tickets)</th><td class="num">RM96</td></tr>
+              <tr><th scope="row">Petrol &amp; toll</th><td class="num">RM14</td></tr>
+            </tbody>
+            <tfoot>
+              <tr><th scope="row">Shared activities budget</th><td class="num">RM200</td></tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+      <div class="card food-card">
+        <h3>Food budget</h3>
+        <div class="food-amount">RM100</div>
+        <p>Covered by Farisha.</p>
+      </div>
+    </div>
+
+    <div class="contrib" role="group" aria-label="Contributions">
+      <article>
+        <p class="contrib-label">Bell</p>
+        <div class="amount">RM150</div>
+        <p>shared activities</p>
+      </article>
+      <article>
+        <p class="contrib-label">Farisha</p>
+        <div class="amount">RM50</div>
+        <p>shared activities</p>
+      </article>
+      <article>
+        <p class="contrib-label">Farisha</p>
+        <div class="amount">RM100</div>
+        <p>food</p>
+      </article>
+      <article class="total">
+        <p class="contrib-label">Combined</p>
+        <div class="amount">RM300</div>
+        <p>total budget</p>
+      </article>
+    </div>
+    <p class="note">Budget estimates, subject to actual prices and transport costs.</p>
+  </section>
+
+  <section id="reminder" aria-labelledby="reminder-title">
+    <div class="reminder">
+      <span class="eyebrow reminder-eyebrow">a little reminder ❤️</span>
+      <h2 id="reminder-title">No need to <span class="hand reminder-hand">rush everything.</span></h2>
+      <p>The point isn’t to spend a lot of money or follow a strict schedule.</p>
+      <p>It’s about making memories, trying little things together, cooking together and enjoying two days away from our usual routine.</p>
+      <p class="sign">Just you and me. ❤️</p>
+      <p class="little">— Bell</p>
+    </div>
+    <div class="end">
+      <a class="btn btn-primary" href="index.html">Back to your page ♥</a>
+      <a class="back-link" href="#top">Back to top ↑</a>
+    </div>
+  </section>
+
+  <footer>
+    made for <strong>Nur Farisha Idayu</strong> by <strong>Bell</strong><br>
+    <span>11–12 December 2026 · two days, one night, us.</span>
+  </footer>
+</main>
+
+<script>
+(() => {
+  const bar = document.getElementById('progress');
+  const paint = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = `scaleX(${max> 0 ? Math.min(1, scrollY / max) : 0})`;
+  };
+  addEventListener('scroll', paint, { passive: true });
+  addEventListener('resize', paint);
+  paint();
+
+  const links = [...document.querySelectorAll('.links a')];
+  const sections = [...document.querySelectorAll('main header, main section[id]')];
+  const spy = () => {
+    let current = null;
+    for (const section of sections) {
+      if (section.getBoundingClientRect().top <= innerHeight * .45) current = section;
+    }
+    const active = current && links.find(a => a.getAttribute('href') === '#' + current.id);
+    links.forEach(a => {
+      const on = a === active;
+      a.classList.toggle('target-current', on);
+      if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+    });
+  };
+  addEventListener('scroll', spy, { passive: true });
+  addEventListener('resize', spy);
+  spy();
+})();
+</script>
+</body>
+</html>
